@@ -27,4 +27,4 @@ IHost host = builder.Build();
 * `public void Trace<T>()` - регистрирует тип `T`, подлежащий наблюдению. Вызывать данный метод можно только **внутри** параметра-делегата `config` статического метода `Add(...)` (или `AddLifetimeObserver(...)`), в противном случае возникнет исключение.
 * `public IEnumerable<Type> GetTracedTypes()` - возвращает список зарегистрированных для наблюдения типов. Данный метод можно вызвать только **вне** параметра-делегата `config` статического метода `Add(...)` (или `AddLifetimeObserver(...)`), в противном случае возникнет исключение.
 
-**Начало:**([Обзор](Обзор)) **Дальше:**([LifetimeObserverException](LifetimeObserverException-en))
+**Начало:**([Обзор](Обзор)) **Дальше:**([LifetimeObserverException](LifetimeObserverException-ru))
