@@ -1,0 +1,30 @@
+# LifetimeObserver class
+Library façade class. Registers in the dependency injection container as a Singleton service.
+
+### Events
+* `public event LifetimeEventHandler? LifetimeEventOccured` - occurs when an object begins to be observed after it is created and after it is cleaned up by the garbage collector. The second event may require a forced build. The delegate has a metric: `public delegate void LifetimeEventHandler(object? sender, LifetimeEventArgs args)`.
+* `public event EventHandler? NextTracedCount` - occurs after the next specified number of objects of observable types is created, regardless of type. Recommended for forcing garbage collection.
+
+### Properties
+* `public int CountTracedForRaisingEvent { get; set; } = 100;` - sets the number of objects of all observable types, after the creation of which the `NextTracedCount` event will be raised.
+
+### Methods
+* `public static void Add(IServiceCollection services, Action<LifetimeObserver> config)` - connects the observation mechanism; the types that will be observed must be specified in the `config` method. You can also use the `public static IServiceCollection AddLifetimeObserver(this IServiceCollection services, Action<LifetimeObserver> config)` extension as an alternative. **Important**: by the time this method is called, all types of observable objects must already be registered in the dependency injection container, in addition, the objects themselves must also be obtained from the container, otherwise they will not be observed!
+#### Example
+````
+HostApplicationBuilder builder = Host.CreateApplicationBuilder();
+...
+builder.Services.AddLIfetimeObserver(lto =>
+{
+ lto.Trace<SingletonModel>();
+ lto.Trace<ScopedModel>();
+ lto.Trace<TransientModel>();
+});
+...
+IHost host = builder.Build();
+````
+* `public void Trace(Type type)` - registers the type `type` to be observed. This method can only be called **within** the `config` delegate parameter of the `Add(...)` (or `AddLifetimeObserver(...)`) static method, otherwise an exception will be thrown.
+* `public void Trace<T>()` - registers the type `T` to be observed. This method can only be called **within** the `config` delegate parameter of the `Add(...)` (or `AddLifetimeObserver(...)`) static method, otherwise an exception will be thrown.
+* `public IEnumerable<Type> GetTracedTypes()` - returns a list of types registered for monitoring. This method can only be called **outside** of the `config` delegate parameter of the static `Add(...)` (or `AddLifetimeObserver(...)`) method, otherwise an exception will be thrown.
+
+**Start:**([Overview](Overview)) **Next:**([LifetimeObserverException](LifetimeObserverException-en))
