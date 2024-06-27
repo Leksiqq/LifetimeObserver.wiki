@@ -6,9 +6,9 @@ Specialized exception type.
 
 ### Nested types
 * `public enum Kind { NoServiceRegisteredForType, CalledOutsideOfConfiguring, CalledInsideOfConfiguring, }` - an enumeration used to describe the type of error.
- - `NoServiceRegisteredForType` - if the type that is now registered for monitoring is not registered in the dependency injection container;
- - `CalledOutsideOfConfiguring` - the method is called outside the `config` delegate parameter of the static method `Add(...)` (or `AddLifetimeObserver(...)`), although it should be called inside it;
- - `CalledInsideOfConfiguring` - the method is called inside the `config` delegate parameter of the static method `Add(...)` (or `AddLifetimeObserver(...)`), although it should be called outside of it;
+  - `NoServiceRegisteredForType` - if the type that is now registered for monitoring is not registered in the dependency injection container;
+  - `CalledOutsideOfConfiguring` - the method is called outside the `config` delegate parameter of the static method `Add(...)` (or `AddLifetimeObserver(...)`), although it should be called inside it;
+  - `CalledInsideOfConfiguring` - the method is called inside the `config` delegate parameter of the static method `Add(...)` (or `AddLifetimeObserver(...)`), although it should be called outside of it;
 
 ### Properties
 * `public Type? Type { get; }` - the type whose registration for observation caused an exception.
