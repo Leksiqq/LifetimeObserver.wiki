@@ -16,9 +16,9 @@ HostApplicationBuilder builder = Host.CreateApplicationBuilder();
 ...
 builder.Services.AddLIfetimeObserver(lto =>
 {
-    lto.Trace(typeof(SingletonModel));
-    lto.Trace(typeof(ScopedModel));
-    lto.Trace(typeof(TransientModel));
+    lto.Trace<SingletonModel>();
+    lto.Trace<ScopedModel>();
+    lto.Trace<TransientModel>();
 });
 ...
 IHost host = builder.Build();
