@@ -67,4 +67,7 @@ Since the garbage collector in NUnit does not work as expected, it was decided t
 
 ![Screenshot 2024-06-27 211538](https://github.com/Leksiqq/LifetimeObserver/assets/103742789/89c45ec2-afa6-4b6c-98cc-2ba3ea2058da)
 
-`TestObserver` contains a reference to the `LifetimeObserverDemo.csproj` project, so it compiles it, then uses a call to `dotnet list ...` to find and run the `dotnet run...` process with the appropriate configuration for it. In the example, this is the `Debug` configuration that is displayed in the output, also the number in the last line shows the quantities
+`TestObserver` contains a reference to the `LifetimeObserverDemo.csproj` project, so it compiles it, then uses a call to `dotnet list ...` to find and run the `dotnet run...` process with the appropriate configuration for it. In the example, this is the `Debug` configuration that is displayed in the output, also the number in the last line shows the quantitiesabout observable objects that were not removed by the time the application was completed. The study showed that this number does not exceed the number of options for obtaining observables from the dependency injection container, that is, it corresponds to the consumption of additional memory of the order of O(1). The corresponding check is also included in the test.
+
+
+**Previously:** ([LifetimeEventArgs](LifetimeEventArgs-en)) **Start:**([Overview](Overview))
