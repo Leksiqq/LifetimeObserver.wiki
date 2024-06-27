@@ -9,3 +9,7 @@
   - `CalledInsideOfConfiguring` - метод вызван внутри параметра-делегата `config` статического метода `Add(...)` (или `AddLifetimeObserver(...)`), хотя должен вызываться вне его;
 
 ### Свойства
+* `public Type? Type { get;  }` - тип, регистрация которого для наблюдения вызвала исключение.
+* `public Kind KindOfError { get; }` - вид ошибки.
+
+**Раньше:** ([LifetimeObserver](LifetimeObserver-ru)) **Начало:**([Обзор](Обзор)) **Дальше:**([LifetimeEventArgs](LifetimeEventArgs-ru))
