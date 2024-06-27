@@ -9,7 +9,7 @@
 * `public int CountTracedForRaisingEvent { get; set; } = 100;` - задаёт количество объектов всех наблюдаемых типов, после создания которых будет возбуждено событие `NextTracedCount`.
 
 ### Методы
-* `public static void Add(IServiceCollection services, Action<LifetimeObserver> config)` - подключает механизм наблюдения, в методе `config` должны быть заданы типы, которые будут наблюдаться. Также можно использовать расширение `public static IServiceCollection AddLIfetimeObserver(this IServiceCollection services, Action<LifetimeObserver> config)` в качестве альтернативы.
+* `public static void Add(IServiceCollection services, Action<LifetimeObserver> config)` - подключает механизм наблюдения, в методе `config` должны быть заданы типы, которые будут наблюдаться. Также можно использовать расширение `public static IServiceCollection AddLifetimeObserver(this IServiceCollection services, Action<LifetimeObserver> config)` в качестве альтернативы. **Важно**: к моменту вызова данного метода все типы наблюдаемых объектов уже должны быть зарегистрированы в контейнере внедрения зависимостей, кроме того, сами объекты требуется также получать из контейнера, в противном случае они не будут наблюдаться!
 #### Пример
 ````
 HostApplicationBuilder builder = Host.CreateApplicationBuilder();
@@ -23,3 +23,4 @@ builder.Services.AddLIfetimeObserver(lto =>
 ...
 IHost host = builder.Build();
 ````
+* `public void Trace<T>()` - регистрирует тип, подлежащий наблюдению. Вызывать данный метод можно только внутри параметра-делегата `config` статического метода `Add(...)` (или `AddLifetimeObserver(...)`), в противном случае возникнет исключение.
