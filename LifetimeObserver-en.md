@@ -25,8 +25,8 @@ builder.Services.AddLIfetimeObserver(lto =>
 ...
 IHost host = builder.Build();
 ````
-* `public void Trace(Type type)` - registers the type `type` to be observed. This method can only be called **within** the `config` delegate parameter of the `Add(...)` (or `AddLifetimeObserver(...)`) static method, otherwise an exception will be thrown.
-* `public void Trace<T>()` - registers the type `T` to be observed. This method can only be called **within** the `config` delegate parameter of the `Add(...)` (or `AddLifetimeObserver(...)`) static method, otherwise an exception will be thrown.
+* `public void Trace(Type type)` - registers the **class** `type` to be observed. This method can only be called **within** the `config` delegate parameter of the `Add(...)` (or `AddLifetimeObserver(...)`) static method, otherwise an exception will be thrown.
+* `public void Trace<T>()` - registers the **class** `T` to be observed. This method can only be called **within** the `config` delegate parameter of the `Add(...)` (or `AddLifetimeObserver(...)`) static method, otherwise an exception will be thrown.
 * `public IEnumerable<Type> GetTracedTypes()` - returns a list of types registered for monitoring. This method can only be called **outside** of the `config` delegate parameter of the static `Add(...)` (or `AddLifetimeObserver(...)`) method, otherwise an exception will be thrown.
 * `public bool ChangeInfo(object obj, object? info)` - replaces information associated with the observed object. The passed `info` object must be simple and have no references to other objects, for example, a string or structure with fields of primitive types or strings. Otherwise, the observer's work will be disrupted. Returns `true` if the specified object is observed, otherwise `false`.
 
