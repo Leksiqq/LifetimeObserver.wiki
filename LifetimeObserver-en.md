@@ -1,3 +1,5 @@
+**Attention!** _This article, as well as this announcement, are automatically translated from Russian_.
+
 # LifetimeObserver class
 Library façade class. Registers in the dependency injection container as a Singleton service.
 
