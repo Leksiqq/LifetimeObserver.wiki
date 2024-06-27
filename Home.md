@@ -4,4 +4,4 @@
 
 Welcome to the **Net.Leksi.LifetimeObserver** library page!
 
-[Overview](Overview) ● [LifetimeObserver](LifetimeObserver-en) ● [LifetimeObserverException](LifetimeObserverException-en) ● [LifetimeEventArgs](LifetimeEventArgs-ru) ● [Demo and usage principles](Demo-and-usage-principles)
+[Overview](Overview) ● [LifetimeObserver](LifetimeObserver-en) ● [LifetimeObserverException](LifetimeObserverException-en) ● [LifetimeEventArgs](LifetimeEventArgs-ru) ● [Demo and usage principles](Demo-and-principles-of-use)
