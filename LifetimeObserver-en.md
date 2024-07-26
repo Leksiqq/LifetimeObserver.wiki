@@ -11,7 +11,7 @@ Library façade class. Registers in the dependency injection container as a Sing
 * `public int CountTracedForRaisingEvent { get; set; } = 100;` - sets the number of objects of all observable types, after the creation of which the `NextTracedCount` event will be raised.
 
 ### Methods
-* `public static void Add(IServiceCollection services, Action<LifetimeObserver> config, bool isEnabled)` - connects the observation mechanism; the types that will be observed must be specified in the `config` method. You can also use the `public static IServiceCollection AddLifetimeObserver(this IServiceCollection services, Action<LifetimeObserver> config, bool isEnabled = true)` extension as an alternative. 
+* `public static void Add(IServiceCollection services, Action<LifetimeObserver> config, bool isEnabled)` - connects the observation mechanism; the types that will be observed must be specified in the `config` method. If `isEnabled` is `false`, no tracing occurs. You can also use the `public static IServiceCollection AddLifetimeObserver(this IServiceCollection services, Action<LifetimeObserver> config, bool isEnabled = true)` extension as an alternative. 
 **Important**: by the time this method is called, all types of observable objects must already be registered in the dependency injection container, in addition, the objects themselves must also be obtained from the container, otherwise they will not be observed!
 #### Example
 ````
