@@ -9,4 +9,4 @@
 * `public string? Info { get; }` - результат вызова метода объекта `ToString()` после создания объекта. В случае, если требуется пометить объект какй-то иной информацией, необходимо вызвать метод `ChangeInfo(...)` объекта `LifetimeObserver`.
 * `public int Hash { get; }` - значение вызова метода объекта `GetHashCode()` после создания объекта. Исходим из предположения, что в дальнейшем это значение не меняется.
 
-**Раньше:** ([LifetimeObserverException](LifetimeObserverException-ru)) **Начало:**([Обзор](Обзор)) **Дальше:**([Демо и принципы использования](Демо-и-принципы-использования))
+**Раньше:** ([LifetimeObserverException](LifetimeObserverException-ru)) **Начало:**([Обзор](Обзор)) **Дальше:**([LifetimeGauge](LifetimeGauge-ru))
