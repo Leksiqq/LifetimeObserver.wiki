@@ -11,4 +11,4 @@ The type of the event argument associated with the object's lifetime.
 * `public string? Info { get; }` - the result of calling the object's `ToString()` method after creating the object. If you need to mark the object with some other information, you must call the `ChangeInfo(...)` method of the `LifetimeObserver` object.
 * `public int Hash { get; }` - the value of calling the object's `GetHashCode()` method after creating the object. We proceed from the assumption that this value does not change in the future.
 
-**Previously:** ([LifetimeObserverException](LifetimeObserverException-en)) **Start:**([Overview](Overview)) **Next:**([LifetimeGauge](LifetimeGauge-en))
+**Previously:** ([LifetimeObserverException](LifetimeObserverException-en)) **Start:**([Overview](Overview)) **Next:**([LifetimeGauge](LifetimeGauge-en)[LifetimeGauge](LifetimeGauge-en))
