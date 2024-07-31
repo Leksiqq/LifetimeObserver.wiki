@@ -91,4 +91,4 @@ public class BindingProxy
 NotifyInstanceCreated.InstanceCreated += (s, e) => _myLifetimeObserverInstance.TraceObject(s);
 ````
 
-**Previously:** ([LifetimeEventArgs](LifetimeEventArgs-en)) **Start:**([Overview](Overview))
+**Previously:** ([LifetimeGauge](LifetimeGauge-en)) **Start:**([Overview](Overview))
