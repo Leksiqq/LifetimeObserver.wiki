@@ -7,6 +7,7 @@ All classes are contained in the `Net.Leksi.Util` namespace.
 * [LifetimeObserver](LifetimeObserver-en) - library facade class. Registers in the dependency injection container as a _Singleton_ service.
 * [LifetimeObserverException](LifetimeObserverException-en) - specialized exception type.
 * [LifetimeEventArgs](LifetimeEventArgs-en) - the type of the event argument associated with the object's lifetime.
+* [LifetimeGauge](LifetimeGauge-ru) - a gauge.
 
 The principles of using the library are described in the section [Demo and principles of use](Demo-and-principles-of-use).
 
